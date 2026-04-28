@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vacaciones Laborales Colombia — Guía Legal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a6b3c;
+    --verde-claro: #2d9e5f;
+    --amarillo: #f5c518;
+    --rojo: #c0392b;
+    --azul: #1a3a6b;
+    --crema: #fdf6e3;
+    --gris: #f0ede6;
+    --texto: #1a1a1a;
+    --blanco: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--verde);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-bg {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.03) 20px,
+      rgba(255,255,255,0.03) 40px
+    );
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 2;
+    padding: 36px 24px 28px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .bandera {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 16px;
+  }
+  .bandera span {
+    height: 6px;
+    flex: 1;
+    border-radius: 2px;
+  }
+  .bandera .am { background: #f5c518; flex: 2; }
+  .bandera .az { background: #003087; }
+  .bandera .ro { background: #c0392b; }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  header p {
+    font-size: 0.88rem;
+    font-weight: 300;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+
+  .badge-ley {
+    display: inline-block;
+    background: var(--amarillo);
+    color: var(--texto);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* NAV TABS */
+  .tabs-wrap {
+    background: var(--verde);
+    padding-bottom: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+
+  .tabs {
+    display: flex;
+    max-width: 640px;
+    margin: 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex: 0 0 auto;
+    padding: 12px 16px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.25s;
+    white-space: nowrap;
+    user-select: none;
+    letter-spacing: 0.2px;
+  }
+  .tab.active {
+    color: var(--amarillo);
+    border-bottom-color: var(--amarillo);
+  }
+  .tab:hover:not(.active) { color: rgba(255,255,255,0.9); }
+
+  /* MAIN CONTENT */
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+
+  .section { display: none; animation: fadeUp 0.35s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 5px solid var(--verde-claro);
+    position: relative;
+    overflow: hidden;
+  }
+  .card.amarillo { border-left-color: var(--amarillo); }
+  .card.rojo     { border-left-color: var(--rojo); }
+  .card.azul     { border-left-color: var(--azul); }
+  .card.oscuro   { background: var(--verde); color: white; border-left: none; }
+
+  .card-icon {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .card p, .card li {
+    font-size: 0.86rem;
+    line-height: 1.7;
+    color: #444;
+  }
+  .card.oscuro p, .card.oscuro li { color: rgba(255,255,255,0.88); }
+
+  .card ul { padding-left: 16px; margin-top: 8px; }
+  .card ul li { margin-bottom: 4px; }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-right: 6px;
+    margin-top: 6px;
+  }
+  .pill-v { background: #d4edda; color: #1a6b3c; }
+  .pill-r { background: #fde8e8; color: #c0392b; }
+  .pill-a { background: #fef9e7; color: #856404; }
+
+  .highlight-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--verde);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .card.oscuro .highlight-num { color: var(--amarillo); }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--verde-claro), transparent);
+    margin: 14px 0;
+    opacity: 0.2;
+  }
+
+  /* TABLA ACUMULACIÓN */
+  .tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin-top: 10px;
+  }
+  .tabla th {
+    background: var(--verde);
+    color: white;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.76rem;
+  }
+  .tabla td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+    color: #333;
+  }
+  .tabla tr:last-child td { border-bottom: none; }
+  .tabla tr:nth-child(even) td { background: #f9f9f7; }
+
+  /* CALCULADORA */
+  .calc-box {
+    background: white;
+    border-radius: 16px;
+    padding: 22px 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    margin-bottom: 14px;
+  }
+  .calc-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--verde);
+  }
+  .calc-box p.sub {
+    font-size: 0.8rem;
+    color: #777;
+    margin-bottom: 16px;
+  }
+
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 5px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: border 0.2s;
+    background: #fafafa;
+    color: var(--texto);
+  }
+  .form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--verde);
+    background: white;
+  }
+
+  .btn-calc {
+    width: 100%;
+    padding: 13px;
+    background: var(--verde);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.3px;
+  }
+  .btn-calc:hover { background: #135a30; }
+  .btn-calc:active { transform: scale(0.98); }
+
+  .resultado {
+    display: none;
+    margin-top: 16px;
+    background: var(--gris);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .resultado.show { display: block; animation: fadeUp 0.3s ease; }
+  .resultado h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--verde);
+    margin-bottom: 10px;
+  }
+  .res-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid #e5e0d8;
+    font-size: 0.83rem;
+  }
+  .res-row:last-child { border-bottom: none; }
+  .res-row .label { color: #666; }
+  .res-row .val { font-weight: 700; color: var(--texto); }
+  .res-row .val.verde { color: var(--verde); }
+  .res-row .val.rojo  { color: var(--rojo); }
+  .res-row .val.am    { color: #856404; }
+
+  /* ALERTAS */
+  .alerta {
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alerta.verde-a { background: #e8f5ee; border-left: 4px solid var(--verde); }
+  .alerta.am-a    { background: #fef9e7; border-left: 4px solid var(--amarillo); }
+  .alerta.rojo-a  { background: #fde8e8; border-left: 4px solid var(--rojo); }
+  .alerta .ico    { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .alerta b       { display: block; font-weight: 700; margin-bottom: 2px; font-size: 0.85rem; }
+
+  /* PREGUNTAS FRECUENTES */
+  .faq-item {
+    background: white;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 15px 16px;
+    font-size: 0.87rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    gap: 10px;
+    transition: background 0.2s;
+  }
+  .faq-q:hover { background: #f8f8f5; }
+  .faq-q .arrow {
+    font-size: 0.8rem;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+    color: var(--verde);
+  }
+  .faq-q.open .arrow { transform: rotate(180deg); }
+  .faq-a {
+    display: none;
+    padding: 0 16px 14px;
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: #555;
+    border-top: 1px solid #f0ede6;
+  }
+  .faq-a.show { display: block; animation: fadeUp 0.25s ease; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 24px 16px;
+    font-size: 0.72rem;
+    color: #999;
+    border-top: 1px solid #e8e4db;
+    background: white;
+  }
+  footer strong { color: var(--verde); }
+
+  /* RESPONSIVE */
+  @media (max-width: 400px) {
+    header h1 { font-size: 1.65rem; }
+    .highlight-num { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-bg"></div>
+  <div class="header-inner">
+    <div class="bandera">
+      <span class="am"></span>
+      <span class="az"></span>
+      <span class="ro"></span>
+    </div>
+    <span class="badge-ley">📋 CST + Reforma Laboral 2025</span>
+    <h1>Vacaciones Laborales en Colombia</h1>
+    <p>Guía completa para empleadores y trabajadores — derechos, límites, prescripción y calculadora.</p>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('derechos', this)">⚖️ Derechos</div>
+    <div class="tab" onclick="showTab('acumulacion', this)">📅 Acumulación</div>
+    <div class="tab" onclick="showTab('empleador', this)">🏢 Empleador</div>
+    <div class="tab" onclick="showTab('calculadora', this)">🧮 Calculadora</div>
+    <div class="tab" onclick="showTab('faq', this)">❓ FAQ</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- TAB: DERECHOS -->
+  <div id="derechos" class="section active">
+
+    <div class="card oscuro">
+      <span class="card-icon">🗓️</span>
+      <h2>Derecho fundamental</h2>
+      <span class="highlight-num">15 días</span>
+      <p>hábiles consecutivos remunerados por cada año de servicio continuo — artículo 186 del CST.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">✅</span>
+      <h2>Mínimo obligatorio anual</h2>
+      <p>De esos 15 días, el trabajador <strong>debe tomar mínimo 6 días hábiles consecutivos cada año</strong>. Estos <strong>no son acumulables</strong> bajo ninguna circunstancia.</p>
+      <div class="divider"></div>
+      <span class="pill pill-r">❌ No compensables en dinero</span>
+      <span class="pill pill-r">❌ No acumulables</span>
+      <span class="pill pill-v">✔ Obligatorios</span>
+    </div>
+
+    <div class="card amarillo">
+      <span class="card-icon">💵</span>
+      <h2>Compensación en dinero</h2>
+      <p>Está <strong>prohibida mientras el contrato esté vigente</strong>, salvo excepciones muy específicas:</p>
+      <ul>
+        <li>Solo sobre <strong>la mitad</strong> de los días anuales (máx. 7.5 días)</li>
+        <li>Debe <strong>solicitarla el trabajador</strong> y autorizarla el empleador</li>
+        <li>Debe formalizarse <strong>por escrito</strong></li>
+        <li>Casos extraordinarios: el <strong>Ministerio del Trabajo</strong> puede autorizar si no otorgarla genera perjuicio económico grave</li>
+        <li>Al terminar el contrato: se liquidan todas las pendientes</li>
+      </ul>
+    </div>
+
+    <div class="card azul">
+      <span class="card-icon">⏰</span>
+      <h2>Prescripción del derecho</h2>
+      <p>Si el trabajador no toma sus vacaciones en la fecha fijada y <strong>no hay aplazamiento formal</strong>, el derecho <strong>prescribe a los 4 años</strong>.</p>
+      <div class="divider"></div>
+      <p><strong>Consecuencia:</strong> El empleador puede negarse a pagarlas o compensarlas en liquidación si ya prescribieron.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🔬</span>
+      <h2>Caso especial — Exposición a riesgo</h2>
+      <p>Trabajadores en establecimientos de tuberculosis o con exposición a rayos X tienen derecho a <strong>15 días de descanso por cada 6 meses</strong> de servicio.</p>
+    </div>
+
+  </div>
+
+  <!-- TAB: ACUMULACIÓN -->
+  <div id="acumulacion" class="section">
+
+    <div class="card">
+      <span class="card-icon">📊</span>
+      <h2>Reglas de acumulación — Art. 190 CST</h2>
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Tipo de trabajador</th>
+            <th>Acumulación máx.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Trabajador ordinario</strong></td>
+            <td>Hasta <strong>2 años</strong> (30 días hábiles)</td>
+          </tr>
+          <tr>
+            <td><strong>Técnico, especializado, confianza, manejo o extranjero lejos de familia</strong></td>
+            <td>Hasta <strong>4 años</strong> (60 días hábiles)</td>
+          </tr>
+          <tr>
+            <td><strong>Mínimo obligatorio anual</strong></td>
+            <td><strong>6 días</strong> — no acumulables</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alerta am-a">
+      <span class="ico">⚠️</span>
+      <div>
+        <b>Acumulación por acuerdo escrito</b>
+        La acumulación de los días restantes (más allá de los 6 obligatorios) solo procede si <strong>empleador y trabajador lo acuerdan por escrito</strong>. No es automática.
+      </div>
+    </div>
+
+    <div class="alerta rojo-a">
+      <span class="ico">🚫</span>
+      <div>
+        <b>Prohibición para menores de edad</b>
+        La acumulación y compensación en dinero está totalmente <strong>prohibida para trabajadores menores de 18 años</strong>.
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">📅</span>
+      <h2>¿Cuándo se causan las vacaciones?</h2>
+      <p>Se causan al cumplir el año de servicio. Sin embargo, <strong>el momento del disfrute es diferente</strong> al momento en que se causan. El empleador tiene hasta <strong>un año después de causadas</strong> para programarlas.</p>
+    </div>
+
+    <div class="card rojo">
+      <span class="card-icon">⌛</span>
+      <h2>Riesgo de prescripción</h2>
+      <p>Si se acumulan más de 2 períodos sin disfrutar <strong>y no existe aplazamiento formal documentado</strong>, los días en exceso pueden perderse por prescripción (4 años desde que se causaron).</p>
+      <div class="divider"></div>
+      <p><strong>Consejo:</strong> Lleva un registro escrito de cada programación o aplazamiento de vacaciones por trabajador.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">✂️</span>
+      <h2>¿Se pueden fraccionar?</h2>
+      <p>Sí. Las vacaciones pueden dividirse en varios períodos, siempre que:</p>
+      <ul>
+        <li>Al menos uno de los períodos sea de <strong>mínimo 6 días hábiles continuos</strong></li>
+        <li>Exista acuerdo entre empleador y trabajador</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- TAB: EMPLEADOR -->
+  <div id="empleador" class="section">
+
+    <div class="card oscuro">
+      <span class="card-icon">🏢</span>
+      <h2>Poder del empleador — Art. 187 CST</h2>
+      <p>La ley es clara: <strong>corresponde al empleador definir cuándo toma vacaciones el trabajador</strong>, garantizando que sea dentro del año siguiente a su causación.</p>
+      <div class="divider"></div>
+      <p>El trabajador puede solicitar fechas, pero el empleador tiene la facultad de decidir con base en las necesidades de la empresa.</p>
+    </div>
+
+    <div class="alerta verde-a">
+      <span class="ico">✅</span>
+      <div>
+        <b>Aviso mínimo de 15 días</b>
+        Para programar vacaciones se recomienda dar aviso con al menos <strong>15 días de anticipación</strong> para garantizar reemplazos y continuidad operativa.
+      </div>
+    </div>
+
+    <div class="alerta am-a">
+      <span class="ico">📋</span>
+      <div>
+        <b>Reforma Laboral 2025 — Ley 2466</b>
+        Refuerza la obligación del empleador de <strong>otorgar vacaciones en los tiempos establecidos</strong>. El trabajador debe desconectarse totalmente. El incumplimiento puede generar sanciones e intereses moratorios.
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🛡️</span>
+      <h2>Buenas prácticas para proteger a la empresa</h2>
+      <ul>
+        <li>Programar vacaciones <strong>antes de que el trabajador lo solicite</strong> unilateralmente</li>
+        <li>Documentar por escrito <strong>cada aplazamiento</strong> acordado</li>
+        <li>No dejar pasar <strong>más de 2 años</strong> sin que el empleado disfrute sus vacaciones</li>
+        <li>Incluir política de vacaciones en el <strong>Reglamento Interno de Trabajo</strong></li>
+        <li>Llevar registro actualizado de vacaciones por empleado</li>
+        <li>Notificar con anticipación las <strong>vacaciones colectivas</strong> si aplica</li>
+      </ul>
+    </div>
+
+    <div class="card amarillo">
+      <span class="card-icon">⚠️</span>
+      <h2>Riesgos legales para el empleador</h2>
+      <ul>
+        <li>Vacaciones no concedidas: <strong>sanciones del Ministerio del Trabajo</strong></li>
+        <li>Compensar en dinero sin autorización: <strong>pago inválido</strong> (deben pagarse de nuevo)</li>
+        <li>No documentar aplazamientos: el trabajador puede reclamar prescripción a su favor</li>
+        <li>Interrumpir vacaciones sin causa justificada: <strong>indemnización al trabajador</strong></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🏖️</span>
+      <h2>Vacaciones colectivas</h2>
+      <p>El empleador puede decretar vacaciones simultáneas para todos o parte de los trabajadores. Si un empleado no ha cumplido el año, se adelantan y luego se descuentan. <strong>Deben comunicarse con antelación razonable.</strong></p>
+    </div>
+
+  </div>
+
+  <!-- TAB: CALCULADORA -->
+  <div id="calculadora" class="section">
+
+    <div class="calc-box">
+      <h2>🧮 Calculadora de Vacaciones</h2>
+      <p class="sub">Calcula días causados, pendientes y valor de compensación.</p>
+
+      <div class="form-group">
+        <label>Fecha de ingreso del trabajador</label>
+        <input type="date" id="fechaIngreso">
+      </div>
+
+      <div class="form-group">
+        <label>Fecha de corte (hoy o fecha de liquidación)</label>
+        <input type="date" id="fechaCorte">
+      </div>
+
+      <div class="form-group">
+        <label>Días de vacaciones ya disfrutados</label>
+        <input type="number" id="diasDisfrutados" placeholder="0" min="0">
+      </div>
+
+      <div class="form-group">
+        <label>Salario mensual actual (COP)</label>
+        <input type="number" id="salario" placeholder="Ej: 1500000" min="0">
+      </div>
+
+      <button class="btn-calc" onclick="calcularVacaciones()">Calcular vacaciones</button>
+
+      <div class="resultado" id="resultado">
+        <h3>📊 Resultado</h3>
+        <div class="res-row"><span class="label">Tiempo trabajado</span><span class="val" id="r-tiempo">—</span></div>
+        <div class="res-row"><span class="label">Días causados totales</span><span class="val verde" id="r-causados">—</span></div>
+        <div class="res-row"><span class="label">Días ya disfrutados</span><span class="val" id="r-disfrutados">—</span></div>
+        <div class="res-row"><span class="label">Días pendientes</span><span class="val am" id="r-pendientes">—</span></div>
+        <div class="res-row"><span class="label">Valor día de vacaciones</span><span class="val" id="r-valor-dia">—</span></div>
+        <div class="res-row"><span class="label">💵 Valor a compensar (si aplica)</span><span class="val verde" id="r-compensar">—</span></div>
+        <div class="res-row"><span class="label">⚠️ Estado</span><span class="val" id="r-estado">—</span></div>
+      </div>
+    </div>
+
+    <div class="alerta am-a">
+      <span class="ico">📌</span>
+      <div>
+        <b>Nota importante</b>
+        Esta calculadora es orientativa. Los días hábiles exactos pueden variar según festivos y jornada laboral. Para liquidaciones oficiales consulta a un abogado laboral o contador.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TAB: FAQ -->
+  <div id="faq" class="section">
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿El trabajador puede exigir vacaciones cuando quiera? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        No. El <strong>artículo 187 del CST</strong> establece que es el empleador quien decide cuándo se toman las vacaciones. El trabajador puede solicitarlas, pero el empleador tiene la facultad de programarlas según las necesidades operativas de la empresa.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Qué pasa si el empleado lleva 3 años sin tomar vacaciones? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        Si no hay acuerdo escrito de acumulación, el empleador puede estar incumpliendo la ley (debe concederlas dentro del año siguiente a su causación). Sin embargo, si hay aplazamiento formal, el derecho prescribe a los <strong>4 años</strong>. Más de 2 períodos acumulados sin documento es un riesgo legal para ambas partes.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Puedo pagarle las vacaciones en dinero para no darle el descanso? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        <strong>No, mientras el contrato esté vigente.</strong> Solo se puede compensar en dinero hasta la mitad de los días (máx. 7.5 días), si el trabajador lo solicita, el empleador lo autoriza y se documenta por escrito. La otra mitad <em>debe</em> ser tiempo efectivo de descanso.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Qué ocurre con las vacaciones al terminar el contrato? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        En la liquidación se deben pagar <strong>todos los días de vacaciones causados y no disfrutados</strong>, incluyendo la fracción proporcional del último año. Esto aplica independientemente de cómo terminó el contrato (renuncia, despido, etc.). Se calculan con el salario vigente al momento de la liquidación.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Con cuánto tiempo debo avisar las vacaciones? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        La ley no fija un plazo mínimo exacto para el sector privado, pero el Ministerio de Justicia recomienda un aviso de <strong>mínimo 15 días</strong> para garantizar reemplazos. Las empresas pueden establecer plazos mayores en su Reglamento Interno de Trabajo.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Se pueden interrumpir las vacaciones? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        Solo en casos excepcionales y con justa causa. Si el empleador interrumpe las vacaciones sin causa justificada, debe indemnizar al trabajador. Los días no disfrutados por interrupción deben reprogramarse.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Qué cambió con la Reforma Laboral 2025? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        La <strong>Ley 2466 de 2025</strong> reforzó el derecho al descanso efectivo. Ahora se exige que el empleador garantice la desconexión total del trabajador durante sus vacaciones, y se endurecen las sanciones por incumplimiento. También se actualizó el due process disciplinario y se ajustaron reglas para contratos a término fijo e indefinido.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        ¿Las vacaciones se pagan con auxilio de transporte? <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        No. Las vacaciones se liquidan sobre el <strong>salario ordinario</strong> (básico + variable si aplica), pero el auxilio de transporte <strong>no se incluye</strong> en la base para el cálculo de vacaciones, ya que solo aplica mientras hay prestación del servicio.
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <p>Basado en el Código Sustantivo del Trabajo (CST) y la Ley 2466 de 2025.<br>
+  Información orientativa — consulte a un abogado para casos específicos.<br><br>
+  <strong>Desarrollada por Vibras Positivas HM</strong> — Derechos de Autor Reservados</p>
+</footer>
+
+<script>
+  function showTab(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
+
+  function toggleFaq(el) {
+    const ans = el.nextElementSibling;
+    const isOpen = ans.classList.contains('show');
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('show'));
+    document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+    if (!isOpen) {
+      ans.classList.add('show');
+      el.classList.add('open');
+    }
+  }
+
+  function calcularVacaciones() {
+    const ingreso   = document.getElementById('fechaIngreso').value;
+    const corte     = document.getElementById('fechaCorte').value;
+    const disfr     = parseFloat(document.getElementById('diasDisfrutados').value) || 0;
+    const salario   = parseFloat(document.getElementById('salario').value) || 0;
+
+    if (!ingreso || !corte) {
+      alert('Por favor completa las fechas de ingreso y corte.');
+      return;
+    }
+
+    const fIngreso = new Date(ingreso);
+    const fCorte   = new Date(corte);
+
+    if (fCorte <= fIngreso) {
+      alert('La fecha de corte debe ser posterior al ingreso.');
+      return;
+    }
+
+    // Días totales trabajados
+    const msTotal = fCorte - fIngreso;
+    const diasTotal = msTotal / (1000 * 60 * 60 * 24);
+
+    // Años y fracción
+    const anos  = Math.floor(diasTotal / 365);
+    const resto = diasTotal % 365;
+
+    // Días hábiles causados (15 días hábiles por año = 15 días por 365 días calendario)
+    // Fórmula oficial: (días trabajados / 720) * 15 ≈ días causados
+    const diasCausados = parseFloat((diasTotal / 720 * 15).toFixed(2));
+    const diasPendientes = parseFloat(Math.max(0, diasCausados - disfr).toFixed(2));
+
+    // Valor día
+    const valorDia = salario / 30;
+    const valorCompensacion = parseFloat((diasPendientes * valorDia).toFixed(0));
+
+    // Estado acumulación
+    let estado = '';
+    let estadoClass = 'verde';
+    if (diasPendientes <= 0) {
+      estado = '✅ Sin días pendientes';
+      estadoClass = 'verde';
+    } else if (diasPendientes <= 15) {
+      estado = '🟡 Acumulación normal';
+      estadoClass = 'am';
+    } else if (diasPendientes <= 30) {
+      estado = '⚠️ Cerca del límite de acumulación';
+      estadoClass = 'am';
+    } else {
+      estado = '🔴 Riesgo: supera límite legal';
+      estadoClass = 'rojo';
+    }
+
+    // Tiempo trabajado en texto
+    const meses = Math.floor((diasTotal % 365) / 30);
+    const tiempoTxt = `${anos} año(s) y ${meses} mes(es)`;
+
+    // Mostrar
+    document.getElementById('r-tiempo').textContent       = tiempoTxt;
+    document.getElementById('r-causados').textContent     = diasCausados + ' días hábiles';
+    document.getElementById('r-disfrutados').textContent  = disfr + ' días';
+    document.getElementById('r-pendientes').textContent   = diasPendientes + ' días hábiles';
+    document.getElementById('r-valor-dia').textContent    = salario > 0 ? '$ ' + valorDia.toLocaleString('es-CO', {maximumFractionDigits:0}) : 'Ingresa salario';
+    document.getElementById('r-compensar').textContent    = salario > 0 ? '$ ' + valorCompensacion.toLocaleString('es-CO') : 'Ingresa salario';
+
+    const estadoEl = document.getElementById('r-estado');
+    estadoEl.textContent = estado;
+    estadoEl.className = 'val ' + estadoClass;
+
+    document.getElementById('resultado').classList.add('show');
+  }
+
+  // Poner fecha de hoy por defecto en el campo corte
+  window.addEventListener('DOMContentLoaded', () => {
+    const hoy = new Date().toISOString().split('T')[0];
+    document.getElementById('fechaCorte').value = hoy;
+  });
+</script>
+</body>
+</html>
